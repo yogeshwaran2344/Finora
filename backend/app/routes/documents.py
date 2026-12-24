@@ -74,7 +74,7 @@ async def upload(background: BackgroundTasks, file: UploadFile = File(...), cons
         audit(db, user.id, "document.uploaded", doc.id)
         await db.commit()
     except Exception:
-        path.unlink(missing_ok=True)
+        await asyncio.to_thread(path.unlink, missing_ok=True)
         raise
     background.add_task(process_document, doc.id, consent)
     return view(doc)
@@ -161,7 +161,7 @@ async def remove(doc_id: uuid.UUID, user=Depends(require_user), db=Depends(get_d
     audit(db, user.id, "document.deleted", doc.id)
     await db.commit()
     for key in keys:
-        (get_settings().storage_path / key).unlink(missing_ok=True)
+        await asyncio.to_thread((get_settings().storage_path / key).unlink, missing_ok=True)
     return {"message": "Document deleted"}
 
 async def ensure_versions(db, doc):
@@ -224,7 +224,7 @@ async def new_version(doc_id: uuid.UUID, file: UploadFile = File(...), user=Depe
     try:
         await db.commit()
     except Exception:
-        path.unlink(missing_ok=True)
+        await asyncio.to_thread(path.unlink, missing_ok=True)
         raise
     return {"version": version}
 

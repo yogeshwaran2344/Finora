@@ -6,6 +6,7 @@ import os
 import secrets
 import smtplib
 import ssl
+import httpx
 from email.message import EmailMessage
 from pathlib import Path
 from datetime import timedelta
@@ -117,6 +118,19 @@ def send_mail_sync(email, subject, body):
         fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, "wb") as output:
             output.write(msg.as_bytes())
+        return
+    if config.brevo_api_key:
+        from email.utils import parseaddr
+        name, address = parseaddr(config.smtp_from)
+        try:
+            response = httpx.post("https://api.brevo.com/v3/smtp/email",
+                headers={"api-key": config.brevo_api_key},
+                json={"sender": {"name": name or "FINORA", "email": address},
+                      "to": [{"email": email}], "subject": subject, "textContent": body},
+                timeout=10)
+            response.raise_for_status()
+        except httpx.HTTPError:
+            raise OSError("Transactional email provider rejected the request") from None
         return
     with smtplib.SMTP(config.smtp_host, config.smtp_port, timeout=10) as smtp:
         if config.smtp_starttls:

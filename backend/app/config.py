@@ -36,6 +36,12 @@ class Settings(BaseSettings):
     tesseract_cmd: str = ""
     web_static_dir: str = ""
     run_reminder_worker: bool = False
+    brevo_api_key: str = ""
+    vault_s3_endpoint: str = ""
+    vault_s3_bucket: str = ""
+    vault_s3_access_key: str = ""
+    vault_s3_secret_key: str = ""
+    vault_s3_region: str = "us-east-1"
 
     @model_validator(mode="before")
     @classmethod
@@ -81,8 +87,12 @@ class Settings(BaseSettings):
             if not self.app_public_url.startswith("https://") or not self.origins or any(
                     not origin.startswith("https://") for origin in self.origins):
                 raise ValueError("HTTPS public URL and origins are required outside development")
-            if not self.smtp_starttls:
+            if not (self.smtp_starttls or self.brevo_api_key):
                 raise ValueError("SMTP STARTTLS is required outside development")
+        vault_values = (self.vault_s3_endpoint, self.vault_s3_bucket,
+                        self.vault_s3_access_key, self.vault_s3_secret_key)
+        if any(vault_values) and (not all(vault_values) or not self.vault_s3_endpoint.startswith("https://")):
+            raise ValueError("Remote vault requires an HTTPS endpoint, bucket and credentials")
         return self
 
     @property
@@ -91,6 +101,9 @@ class Settings(BaseSettings):
 
     @property
     def storage_path(self):
+        if self.vault_s3_endpoint:
+            from app.services.object_storage import ObjectStorage
+            return ObjectStorage(self)
         return (ROOT / self.storage_dir).resolve()
 
 @lru_cache

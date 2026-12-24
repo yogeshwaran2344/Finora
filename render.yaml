@@ -2,44 +2,32 @@ services:
   - type: web
     name: finora
     runtime: docker
-    plan: 0.5c-512mb
+    plan: free
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /api/v1/health
-    disk:
-      name: finora-private-vault
-      mountPath: /data
-      sizeGB: 1
     envVars:
       - key: ENVIRONMENT
         value: production
       - key: DATABASE_URL
-        fromDatabase:
-          name: finora-db
-          property: connectionString
-      - key: DATABASE_TLS_MODE
-        value: render-internal
+        sync: false
+      - key: DATABASE_TLS_CA
+        value: /etc/ssl/certs/ca-certificates.crt
       - key: ENCRYPTION_KEY
         generateValue: true
       - key: COOKIE_SECURE
         value: "true"
-      - key: SMTP_HOST
-        value: smtp.gmail.com
-      - key: SMTP_PORT
-        value: "587"
-      - key: SMTP_STARTTLS
-        value: "true"
       - key: SMTP_FROM
         sync: false
-      - key: SMTP_USERNAME
+      - key: BREVO_API_KEY
         sync: false
-      - key: SMTP_PASSWORD
+      - key: VAULT_S3_ENDPOINT
         sync: false
-      - key: RUN_REMINDER_WORKER
-        value: "true"
-
-databases:
-  - name: finora-db
-    plan: 0.1c-256mb
-    postgresMajorVersion: "17"
-    ipAllowList: []
+      - key: VAULT_S3_BUCKET
+        sync: false
+      - key: VAULT_S3_REGION
+        sync: false
+      - key: VAULT_S3_ACCESS_KEY
+        sync: false
+      - key: VAULT_S3_SECRET_KEY
+        sync: false

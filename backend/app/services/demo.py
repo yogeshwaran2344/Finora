@@ -49,7 +49,7 @@ async def seed(db):
                 content = pdf.tobytes()
             key = uuid.uuid4().hex + ".enc"
             path = settings.storage_path / key
-            path.write_bytes(Fernet(settings.encryption_key.encode()).encrypt(content))
+            await asyncio.to_thread(path.write_bytes, Fernet(settings.encryption_key.encode()).encrypt(content))
             paths.append(path)
             doc = Document(user_id=person.id, filename=filename, mime="application/pdf",
                            storage_key=key, category=category, status="awaiting_extraction")
@@ -119,7 +119,7 @@ async def seed(db):
         await db.flush()
         return run, users, paths
     except Exception:
-        for path in paths: path.unlink(missing_ok=True)
+        for path in paths: await asyncio.to_thread(path.unlink, missing_ok=True)
         raise
 
 async def purge(db, run):

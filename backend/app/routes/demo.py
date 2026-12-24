@@ -47,7 +47,7 @@ async def start(request: Request, response: Response, db=Depends(get_db)):
         await db.commit()
         return result
     except Exception:
-        for path in paths: path.unlink(missing_ok=True)
+        for path in paths: await asyncio.to_thread(path.unlink, missing_ok=True)
         raise
 
 class Identity(BaseModel):
@@ -201,9 +201,9 @@ async def reset(request: Request, response: Response, db=Depends(get_db)):
         result = enter(db, response, users[0])
         await db.commit()
     except Exception:
-        for path in paths: path.unlink(missing_ok=True)
+        for path in paths: await asyncio.to_thread(path.unlink, missing_ok=True)
         raise
-    for path in removed: path.unlink(missing_ok=True)
+    for path in removed: await asyncio.to_thread(path.unlink, missing_ok=True)
     return result
 
 @router.post("/exit")
@@ -211,6 +211,6 @@ async def exit_demo(request: Request, response: Response, db=Depends(get_db)):
     run, _ = await demo_run(request, db, lock=True)
     removed = await purge(db, run)
     await db.commit()
-    for path in removed: path.unlink(missing_ok=True)
+    for path in removed: await asyncio.to_thread(path.unlink, missing_ok=True)
     response.delete_cookie("finpass_demo_session", path="/api/v1", secure=True, httponly=True, samesite="strict")
     return {"message":"Demo closed"}

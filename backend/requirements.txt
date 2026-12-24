@@ -17,3 +17,4 @@ google-auth[requests]>=2.35,<3
 pytest>=8,<10
 pytest-asyncio>=0.24,<2
 qrcode[pil]>=7.4,<9
+boto3>=1.35,<2
