@@ -22,6 +22,8 @@ FINORA is a financial emergency and continuity workspace. It includes a React an
 
 See the [quality review](docs/quality-review.md) and [deployment guide](deploy/README.md) for test coverage, limitations, and deployment instructions.
 
+For a hosted deployment, see the [Render deployment guide](deploy/render.md) and root `render.yaml`.
+
 The [final QA report](docs/final-qa-report.md) records the initial test results. The [stabilization report](docs/final-stabilization-report.md) records subsequent fixes, results and remaining checks. The dependency map connects existing records, obligations and contacts through owner-managed relationships.
 
 The latest [product and security review](docs/product-security-review.md) covers provenance, scoped authorization, migration impact and deployment readiness. Revision `0004` revokes existing approvals and grants that lack scope bindings. Back up before migrating and reauthorize access afterward.

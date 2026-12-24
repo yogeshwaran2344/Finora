@@ -1,0 +1,166 @@
+.signature-auth {
+  min-height: 100vh; min-height: 100dvh; position: relative; isolation: isolate;
+  display: flex; align-items: center; justify-content: flex-end;
+  padding: 100px 6.5% 82px; color: #102b40;
+  background: #173247 url('../assets/finpass-lobby.png') center center / cover no-repeat;
+}
+.signature-auth::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, #071a2b35 0%, #102c4115 50%, #182e4515 100%);
+}
+.signature-auth > .welcome-brand {
+  position: absolute; top: 30px; left: 6.5%; z-index: 3; color: white;
+  font-size: 30px; text-shadow: 0 2px 12px #061a2f80;
+}
+.signature-auth > .welcome-brand svg { filter: drop-shadow(0 0 7px #43f5d466); }
+.theme-switch {
+  position: absolute; right: 6.5%; top: 30px; z-index: 3; display: flex; align-items: center;
+  gap: 9px; padding: 8px 12px; border: 1px solid #c9e5f581; border-radius: 24px;
+  background: #1739539c; color: #c7deed; backdrop-filter: blur(12px);
+}
+.theme-switch span { height: 16px; width: 1px; background: #b4d1e482; }
+.theme-switch .chosen { color: #fff; }
+.signature-content {
+  position: relative; z-index: 2; width: min(100%, 416px);
+  animation: auth-enter .35s ease both;
+}
+.signature-auth .auth-card {
+  width: 100%; padding: clamp(24px, 3vw, 38px); border-radius: 24px;
+  background: linear-gradient(145deg, #edf6ffdf, #c5d8edc9);
+  border: 1px solid #f0fbffb3; box-shadow: 0 25px 65px #051d3447, inset 0 1px 0 #ffffffa8;
+  backdrop-filter: blur(23px); -webkit-backdrop-filter: blur(23px);
+  animation: auth-enter .3s ease both;
+}
+.signature-auth .auth-card h1 { color: #102b42; font-size: clamp(29px, 3vw, 38px); line-height: 1.12; font-weight: 730; letter-spacing: -1.7px; }
+.welcome-accent { color: #08796e; }
+.signature-auth .auth-card p { color: #344f64; font-size: 15px; line-height: 1.5; }
+.auth-accent { width: 56px; height: 3px; margin-top: 15px; border-radius: 5px; background: #079b8f; }
+.signature-auth .auth-card form { margin-top: 22px; gap: 13px; }
+.signature-auth .auth-card label { color: #18384f; }
+.signature-auth .auth-card input:not([type=checkbox]) {
+  min-height: 45px; color: #102b40; background: #f3f8ff9c; border: 1px solid #94aec76e;
+  border-radius: 12px; padding: 11px 13px; font-size: 14px;
+}
+.signature-auth .auth-card input::placeholder { color: #506a80; opacity: 1; }
+.signature-auth .auth-card input:focus { outline: 2px solid #008e8170; outline-offset: 1px; border-color: #008e81; }
+.visually-labelled { font-size: 0 !important; gap: 0 !important; }
+.auth-input-wrap, .password-field { display: block; position: relative; }
+.auth-input-wrap > svg, .password-field .input-prefix {
+  position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #36566b; pointer-events: none;
+}
+.signature-auth .auth-input-wrap input, .signature-auth .password-field input { padding-left: 40px !important; }
+.password-field input { padding-right: 43px !important; }
+.password-field button {
+  position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 34px; height: 34px; border: 0;
+  border-radius: 8px; color: #36566b; background: transparent;
+}
+.remember-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
+.signature-auth .remember-row label { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 550; }
+.signature-auth .remember-row input { width: 15px; height: 15px; padding: 0; margin: 0; accent-color: #087f76; }
+.signature-auth a:not(.welcome-brand) { color: #006c63; font-weight: 650; }
+.remember-row a:hover, .signature-auth a:hover { text-decoration: underline; }
+.signature-auth .primary-button {
+  min-height: 44px; border-radius: 24px; color: white; font-weight: 700;
+  background: linear-gradient(105deg, #087f78, #03474e); border: 1px solid #0b817b;
+  box-shadow: 0 5px 14px #00635a30; transition: filter .2s, transform .2s;
+}
+.signature-auth .primary-button:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.auth-divider { display: flex; align-items: center; gap: 12px; color: #486378; font-size: 12px; margin: 14px 0; }
+.auth-divider span { height: 1px; flex: 1; background: #7894ad66; }
+.google-button {
+  width: 100%; min-height: 42px; display: flex; align-items: center; justify-content: center; gap: 9px;
+  border: 1px solid #9fb6cb; border-radius: 24px; background: #f1f6ff9c; color: #183248;
+  font-weight: 650; font-size: 14px; transition: background .2s;
+}
+.google-button:hover:not(:disabled) { background: #fff; }
+.google-button:disabled { cursor: not-allowed; opacity: .75; }
+.google-note { display: block; text-align: center; margin-top: 5px; font-size: 10px; color: #496378; }
+.signature-auth .auth-switch { text-align: center; font-size: 12px !important; margin-top: 15px !important; }
+.signature-footer { position: absolute; right: 6.5%; bottom: 23px; z-index: 3; font-size: 13px; }
+.signature-auth .signature-footer a { color: #fff !important; text-shadow: 0 1px 5px #10283c; }
+.signin-scene { position: absolute; inset: 0 auto 0 0; width: 60%; z-index: 1; pointer-events: none; }
+.scene-stage {
+  position: absolute; width: min(91%, 630px); aspect-ratio: 540 / 480;
+  left: 50%; top: 48%; transform: translate(-50%, -50%);
+}
+.shield-art { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 13px #00142250); }
+.scene-float { animation: shield-float 5s ease-in-out infinite; }
+.vault-ring-spin { transform-origin: 0 0; animation: vault-ring-rotate 12s linear infinite; }
+.shield-uplight { pointer-events: none; }
+.scene-orbit-line { transform-origin: 270px 228px; animation: orbit-shimmer 4s ease-in-out infinite; }
+.orbit-glint { stroke-dasharray: 28 620; animation: orbit-light 8s linear infinite; }
+.orbit-bead {
+  offset-path: path("M -245 0 A 245 58 0 0 0 245 0 A 245 58 0 0 0 -245 0");
+  offset-rotate: 0deg; animation: orbit-travel 10s linear infinite;
+}
+.orbit-bead-front { animation: orbit-travel 10s linear infinite, orbit-foreground 10s linear infinite; }
+@keyframes orbit-travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes orbit-foreground { 0%, 49.99% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.scene-feature {
+  position: absolute; pointer-events: auto; display: grid; place-items: center;
+  width: clamp(34px, 4vw, 48px); aspect-ratio: 1; border-radius: 10px;
+  border: 1px solid #b4edfa80; background: #3c718b85; color: #e1fbff;
+  backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 #d6f8ff68, 0 5px 15px #092c4355;
+  transition: background .2s, transform .2s;
+}
+.scene-feature:hover, .scene-feature[aria-pressed=true] { background: #087f80; transform: translateY(-3px); }
+.scene-feature-bank { left: 15%; top: 17%; }
+.scene-feature-insurance { right: 12%; top: 17%; }
+.scene-feature-documents { left: 10%; top: 62%; }
+.scene-feature-people { right: 8%; top: 59%; }
+.scene-popover {
+  pointer-events: auto; position: absolute; bottom: 2%; left: 50%; transform: translateX(-50%);
+  width: min(85%, 310px); display: grid; gap: 4px; padding: 12px 28px 12px 14px;
+  border: 1px solid #91d6e1; border-radius: 12px; background: #10384aef; color: #e5faff;
+  font-size: 12px; box-shadow: 0 8px 22px #03182480;
+}
+.scene-popover strong { font-size: 14px; }
+.scene-popover button { position: absolute; top: 5px; right: 8px; background: none; border: 0; color: inherit; font-size: 18px; }
+.scene-values {
+  position: absolute; bottom: 6%; left: 11%; display: flex; align-items: center; gap: 13px;
+  color: #d6f4ff; font-size: 11px; font-weight: 600; letter-spacing: .5px; text-shadow: 0 1px 5px #001d31;
+}
+.scene-values i { width: 1px; height: 15px; background: #b8e4ed80; }
+.scene-values span { display: inline-flex; align-items: center; gap: 5px; }
+.theme-dark .auth-card { background: linear-gradient(145deg, #18394def, #0c263be8); border-color: #86bdcf80; }
+.theme-dark .auth-card h1, .theme-dark .auth-card label { color: #f0f9ff; }
+.theme-dark .welcome-accent { color: #6ee7d2; }
+.theme-dark .auth-card p, .theme-dark .auth-divider, .theme-dark .google-note { color: #bad4e4; }
+.theme-dark .auth-card input:not([type=checkbox]), .theme-dark .google-button {
+  background: #0d293bbf; border-color: #709bb16e; color: #eaf8ff;
+}
+.theme-dark .auth-card input::placeholder, .theme-dark .auth-input-wrap > svg,
+.theme-dark .password-field .input-prefix, .theme-dark .password-field button { color: #b1cddd; }
+.theme-dark .auth-card a { color: #77e8d2 !important; }
+.finpass-loader { display: inline-flex; animation: loader-pulse .8s ease-in-out infinite alternate; }
+@keyframes shield-float { 0%, 100% { transform: translateY(-45px); } 50% { transform: translateY(-52px); } }
+@keyframes vault-ring-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes orbit-shimmer { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+@keyframes orbit-light { to { stroke-dashoffset: -648; } }
+@keyframes auth-enter { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes loader-pulse { from { opacity: .55; transform: scale(.9); } to { opacity: 1; transform: scale(1.08); } }
+@media (max-width: 900px) {
+  .signature-auth { padding-left: 4%; padding-right: 4%; }
+  .signature-auth > .welcome-brand { left: 4%; }
+  .theme-switch, .signature-footer { right: 4%; }
+  .signin-scene { width: 51%; }
+  .scene-stage { width: 100%; }
+}
+@media (max-width: 650px) {
+  .signature-auth { flex-direction: column; justify-content: flex-start; padding: 225px 16px 52px; background-position: 38% center; }
+  .signature-auth > .welcome-brand { top: 15px; left: 17px; font-size: 23px; }
+  .theme-switch { top: 17px; right: 17px; }
+  .signin-scene { width: 100%; height: 215px; }
+  .scene-stage { width: 230px; top: 57%; }
+  .scene-feature { width: 26px; border-radius: 7px; }
+  .scene-feature svg { width: 15px; }
+  .scene-values { display: none; }
+  .scene-popover { z-index: 5; bottom: -10%; }
+  .signature-content { max-width: 416px; }
+  .signature-auth .auth-card { padding: 22px; border-radius: 20px; }
+  .signature-footer { position: relative; right: auto; bottom: auto; margin-top: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signature-auth *, .signature-auth *::before, .signature-auth *::after { animation: none !important; transition: none !important; }
+}

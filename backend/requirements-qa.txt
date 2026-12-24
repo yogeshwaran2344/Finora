@@ -1,0 +1,2 @@
+# Optional decoder for the real QR round-trip test.
+zxing-cpp==3.2.2

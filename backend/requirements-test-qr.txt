@@ -1,0 +1,2 @@
+# Optional dependency for decoding the generated QR during integration tests.
+zxing-cpp>=2.2,<4

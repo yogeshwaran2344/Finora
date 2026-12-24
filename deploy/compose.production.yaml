@@ -1,0 +1,66 @@
+services:
+  gateway:
+    image: caddy:2
+    environment:
+      FINPASS_DOMAIN: ${FINPASS_DOMAIN:?Set FINPASS_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [frontend, backend]
+  frontend:
+    build: ../frontend
+  backend:
+    build: ../backend
+    env_file: ./backend.production.env
+    environment:
+      ENVIRONMENT: production
+      COOKIE_SECURE: "true"
+      STORAGE_DIR: /data/vault
+    volumes:
+      - vault_data:/data/vault
+      - ./postgres-certs/ca.crt:/certs/ca.crt:ro
+    networks: [default, database]
+    depends_on:
+      postgres:
+        condition: service_healthy
+  postgres:
+    image: postgres:16
+    env_file: ./postgres.production.env
+    command: ["postgres", "-c", "ssl=on", "-c", "ssl_cert_file=/certs/server.crt", "-c", "ssl_key_file=/certs/server.key", "-c", "hba_file=/etc/postgresql/pg_hba.conf"]
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./postgres-certs:/certs:ro
+      - ./pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+      - ./init-runtime.sql:/docker-entrypoint-initdb.d/01-runtime.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finpass -d finpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [database]
+    # The backend also joins this private network.
+  reminders:
+    build: ../backend
+    env_file: ./backend.production.env
+    environment:
+      ENVIRONMENT: production
+      COOKIE_SECURE: "true"
+      STORAGE_DIR: /data/vault
+    command: ["python", "-m", "scripts.reminder_worker"]
+    volumes:
+      - ./postgres-certs/ca.crt:/certs/ca.crt:ro
+    networks: [default, database]
+    depends_on: [postgres]
+networks:
+  default: {}
+  database:
+    internal: true
+volumes:
+  pg_data: {}
+  vault_data: {}
+  caddy_data: {}
+  caddy_config: {}

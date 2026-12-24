@@ -1,0 +1,14 @@
+{$FINPASS_DOMAIN} {
+  header Strict-Transport-Security "max-age=31536000"
+  header X-Content-Type-Options nosniff
+  header Referrer-Policy no-referrer
+  request_body {
+    max_size 11MB
+  }
+  handle /api/* {
+    reverse_proxy backend:8000
+  }
+  handle {
+    reverse_proxy frontend:80
+  }
+}
