@@ -123,7 +123,7 @@ export function DemoExperience() {
   const status = (text: string) => <span className="demo-status"><span/>{human(text)}</span>
   const section = (title: string, text: string, children: ReactNode) =>
     <section className="panel demo-panel"><h2>{title}</h2><p>{text}</p>{children}</section>
-  return <div className="demo-shell">
+  return <div className="demo-shell dashboard-theme">
     <header className="demo-header"><Link className="welcome-brand" to="/welcome"><BrandMark/> FINORA</Link>
       <span className="demo-badge"><ShieldCheck size={15}/> Synthetic demo</span>
       <Link className="text-link" to="/welcome"><ArrowLeft size={15}/> Product home</Link></header>

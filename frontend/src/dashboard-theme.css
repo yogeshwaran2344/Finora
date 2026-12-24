@@ -6,7 +6,8 @@
   --muted: #b0b0a1;
   --brass: #c6ac7a;
   color: var(--ink);
-  background: var(--graphite);
+  background: linear-gradient(145deg, #272a28, var(--graphite) 72%);
+  color-scheme: dark;
 }
 .dashboard-theme .workspace-main {
   min-height: 100vh;
@@ -100,3 +101,64 @@
   .dashboard-seal { right: -5%; width: 37%; opacity: .7; }
   .dashboard-theme .banner-copy { max-width: 72%; }
 }
+
+/* Shared workspace surfaces and controls follow the dashboard palette. */
+.dashboard-theme .panel h2, .dashboard-theme .modal-card h2,
+.dashboard-theme .auth-card h1, .dashboard-theme .demo-content h1 {
+  color: var(--ink);
+}
+.dashboard-theme .panel > p:not(.form-error), .dashboard-theme .feature-panel p,
+.dashboard-theme .auth-card p, .dashboard-theme .field-grid label,
+.dashboard-theme .upload-options label, .dashboard-theme .check-label,
+.dashboard-theme .review-field small, .dashboard-theme .setup-key,
+.dashboard-theme .calendar-grid small { color: var(--muted); }
+.dashboard-theme .record-row, .dashboard-theme .review-field,
+.dashboard-theme .calendar-day, .dashboard-theme .feature-sections,
+.dashboard-theme .feature-sections div { border-color: var(--edge); }
+.dashboard-theme .record-amount, .dashboard-theme .record-row strong { color: var(--ink); }
+.dashboard-theme .text-link, .dashboard-theme .muted-icon { color: var(--brass); }
+.dashboard-theme .secondary-button, .dashboard-theme .modal-card,
+.dashboard-theme .auth-card, .dashboard-theme .icon-link,
+.dashboard-theme .field-grid input, .dashboard-theme .field-grid select,
+.dashboard-theme .field-grid textarea, .dashboard-theme .upload-options select,
+.dashboard-theme .auth-card input, .dashboard-theme .currency-line select,
+.dashboard-theme .calendar-heading input, .dashboard-theme .dependency-select select,
+.dashboard-theme .demo-select select {
+  background: #343733;
+  color: var(--ink);
+  border-color: #50564f;
+}
+.dashboard-theme .secondary-button:hover, .dashboard-theme .icon-link:hover { background: #414439; }
+.dashboard-theme .primary-button { background: #756346; border-color: #98815a; color: #fff9ed; }
+.dashboard-theme .primary-button:hover { background: #87734f; }
+.dashboard-theme .feature-icon, .dashboard-theme .setup-key code,
+.dashboard-theme .feature-sections small { background: #3d4137; color: var(--brass); }
+.dashboard-theme .drop-zone { background: #343a33; border-color: #65715e; color: var(--ink); }
+.dashboard-theme .drop-zone span:last-of-type { color: var(--muted); }
+.dashboard-theme .drop-zone:focus-within, .dashboard-theme .drag-active { background: #404839; }
+.dashboard-theme .form-error { background: #492e2c; color: #ffd0c7; }
+.dashboard-theme .auth-result, .dashboard-theme .demo-status { background: #354239; color: #c0d2bb; }
+.dashboard-theme .dependency-graph { color: var(--brass); }
+.dashboard-theme .calendar-day .upcoming { background: #354239; color: #c0d2bb; }
+.dashboard-theme .calendar-day .overdue { background: #49332e; color: #ffc7b5; }
+
+.dashboard-theme.demo-shell, .dashboard-theme.feature-request-shell {
+  background: linear-gradient(145deg, #272a28, var(--graphite) 72%);
+  color: var(--ink);
+}
+.dashboard-theme .demo-header { background: #292c2c; border-bottom: 1px solid var(--edge); }
+.dashboard-theme .demo-start, .dashboard-theme .demo-identity,
+.dashboard-theme .demo-step, .dashboard-theme .demo-snapshot > div {
+  background: var(--surface); border-color: var(--edge);
+}
+.dashboard-theme .demo-lead, .dashboard-theme .demo-notice, .dashboard-theme .demo-footer,
+.dashboard-theme .demo-start p, .dashboard-theme .demo-identity small,
+.dashboard-theme .demo-panel > p, .dashboard-theme .demo-step p,
+.dashboard-theme .demo-step li, .dashboard-theme .demo-snapshot span,
+.dashboard-theme .demo-tabs button { color: var(--muted); }
+.dashboard-theme .demo-tabs { border-color: var(--edge); }
+.dashboard-theme .demo-tabs button.selected, .dashboard-theme .demo-step > span,
+.dashboard-theme .demo-snapshot svg { color: var(--brass); }
+.dashboard-theme .demo-tabs button.selected { border-color: var(--brass); }
+.dashboard-theme .demo-notice { background: #354239; border-color: #536553; }
+.dashboard-theme .demo-badge { color: var(--brass); border-color: #82745a; }

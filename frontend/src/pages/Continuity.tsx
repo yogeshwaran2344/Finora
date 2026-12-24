@@ -229,7 +229,7 @@ export function RequestPage({ invite = false }: { invite?: boolean }) {
       sessionStorage.removeItem(key); setMessage(invite ? 'Invitation accepted.' : 'Request submitted for owner review.')
     } catch(e) { setError((e as Error).message) }
   }
-  return <main className="auth-shell"><div className="auth-card"><h1>{invite ? 'Trusted contact invitation' : 'Emergency access request'}</h1>
+  return <main className="auth-shell dashboard-theme feature-request-shell"><div className="auth-card"><h1>{invite ? 'Trusted contact invitation' : 'Emergency access request'}</h1>
     <p>Identity must be verified. A QR scan never grants access.</p>
     {error && <p className="form-error">{error}</p>}
     {message ? <><p className="auth-result">{message}</p><Link to="/emergency">Open emergency workspace</Link></> :

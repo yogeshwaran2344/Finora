@@ -35,7 +35,7 @@ export function Workspace() {
     try { await signOut(); setProfileOpen(false); navigate('/login') }
     catch { setProfileOpen(false); window.alert('Could not sign out. Please try again.') }
   }
-  return <div className={`workspace ${pathname === '/dashboard' || pathname === '/preview' ? 'dashboard-theme' : ''}`}>
+  return <div className="workspace dashboard-theme">
     {menuOpen && <button className="mobile-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}
     <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
       <Link to="/welcome" className="brand" onClick={() => setMenuOpen(false)}><BrandMark size={39}/><span>FINORA</span></Link>
