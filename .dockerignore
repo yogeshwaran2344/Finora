@@ -15,6 +15,7 @@
 **/*.pem
 **/*.key
 **/*.crt
+!deploy/supabase-ca.crt
 **/*.eml
 **/*.db
 backend/scripts/local_email_setup.py

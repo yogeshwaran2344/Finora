@@ -14,6 +14,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && useradd --create-home --uid 10001 finpass \
     && mkdir -p /data/vault && chown -R finpass:finpass /data
 WORKDIR /app
+COPY deploy/supabase-ca.crt /usr/local/share/ca-certificates/supabase-ca.crt
+RUN update-ca-certificates
 COPY backend/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/ ./
